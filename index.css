@@ -1,0 +1,246 @@
+:root {
+  --sky-blue: #5c94fc;
+  --ground-brown: #8b4513;
+  --mario-red: #e63946;
+  --mario-blue: #457b9d;
+  --mario-yellow: #f1c40f;
+  --mario-green: #2ecc71;
+  --white: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --radius: 10px;
+  --transition: 0.3s ease;
+}
+
+/* Fundo geral */
+body {
+  background-color: var(--sky-blue);
+  margin: 0;
+  font-family: "Press Start 2P", cursive, sans-serif;
+  color: var(--white);
+  padding: 40px;
+}
+
+/* Container principal */
+main {
+  margin: 0 auto;
+  max-width: 1024px;
+  background-color: #1fa4b1;
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px var(--shadow);
+  border: 3px solid var(--mario-blue);
+  overflow: hidden;
+}
+
+/* Cabeçalho */
+header {
+  background-color: #1fa4b1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-bottom: 3px solid var(--mario-blue);
+  
+}
+header img {
+  max-width: 200px;
+}
+header h2 {
+text-align: center;
+  font-size: 2rem;
+  color: var(--mario-yellow);
+  text-shadow: 2px 2px 0 #000;
+}
+
+/* Área de controles */
+.control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background-color: rgb(62, 175, 212);
+  border-bottom: 3px solid var(--mario-blue);
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--white);
+   font-family: 'Annie Use Your Telescope';
+  /* text-shadow: 1px 1px 2px #000; */
+}
+
+.button-start {
+  background: var(--mario-green);
+}
+.button-stop {
+  background: var(--mario-red);
+}
+.button-restart {
+  background: #042737;
+  opacity: 0.6;
+}
+.button-restart:enabled {
+  opacity: 1;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px var(--shadow);
+}
+
+
+
+
+/* Botão de áudio */
+.audio-toggle {
+  border: none;
+  background: transparent;
+  width: 24px;
+  height: 24px;
+  background-image: url('./assets/sound-off.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+
+/* Pontuação */
+.score-heading {
+  margin-left: auto;
+  color: var(--white);
+  font-weight: bold;
+}
+.score-heading > .score {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Área do jogo */
+/* .game {
+  width: 100%;
+  min-height: 440px;
+  position: relative;
+  overflow: hidden;
+  background-image: url('./assets/areia-bg.png');
+  background-size: 600px 500px;
+  background-position: center 100%;
+  border-bottom: 3px solid var(--ground-brown);
+} */
+
+.game {
+  width: 100%;
+  min-height: 440px;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center 100%;
+  border-bottom: 3px solid var(--ground-brown);
+}
+
+
+.mario {
+  width: 65px;
+  height: 65px;
+  position: absolute;
+  left: 20px;
+  z-index: 2;
+}
+
+.obstacle {
+  background-size: 100%;
+  background-repeat: no-repeat;
+  position: absolute;
+  bottom: 0;
+  width: 50px;
+  height: 49px;
+}
+
+.spin {
+  animation: spin 2s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* Guia */
+aside > .guide {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+}
+
+kbd {
+  background-color: #fff;
+  border-radius: 4px;
+  border: 1px solid #b4b4b4;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 2px 0 0 rgba(255, 255, 255, 0.7) inset;
+  color: #333;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+/* Dialog Game Over */
+.dialog-failed::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+.dialog-failed {
+  background: #042737;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px var(--shadow);
+  color: white;
+}
+.dialog-failed form {
+  width: 300px;
+  text-align: center;
+  
+}
+.dialog-failed h2 {
+  color: var(--mario-red);
+  margin-bottom: 8px;
+}
+.OK{
+  background-color: green;
+}
+.RESTART {
+  background-color: var(--mario-yellow);
+}
+.dialog-failed button {
+  margin: 6px 4px 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+}
+
+.fase-buttons button {
+  color: rgb(3, 21, 100);
+}
+
+.fase-buttons button {
+  color: rgb(3, 21, 100);
+  transition: 0.3s;
+}
+
+.fase-buttons button.active {
+  color: #e10404;
+  background: #deb40c;
+}
